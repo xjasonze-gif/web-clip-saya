@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>[LOGO] Platform Clip — Marketplace Video Clipping</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#09090b',
+                        surface: '#111115',
+                        surfaceLight: '#1a1a22',
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        },
+                        neon: {
+                            cyan: '#06b6d4',
+                            emerald: '#10b981',
+                            violet: '#8b5cf6',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #09090b;
+            color: #f4f4f5;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #09090b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #27272a;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #f59e0b;
+        }
+        /* Subtle animated hero gradient */
+        .hero-glow {
+            background: radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.16) 0%, rgba(6, 182, 212, 0.06) 40%, rgba(9, 9, 11, 0) 75%);
+        }
+        .glass-card {
+            background: rgba(17, 17, 21, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .gold-border-hover:hover {
+            border-color: rgba(245, 158, 11, 0.55);
+            box-shadow: 0 0 24px -8px rgba(245, 158, 11, 0.35);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- ==================== HEADER / NAVIGASI ==================== -->
+    <header class="sticky top-0 z-40 glass-card border-b border-zinc-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo Netral -->
+                <button onclick="navigate('home')" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-obsidian font-black text-sm shadow-lg shadow-amber-500/20 group-hover:scale-105 transition">
+                        <i class="fa-solid fa-scissors"></i>
+                    </div>
+                    <div class="text-left leading-tight">
+                        <div class="font-extrabold text-sm tracking-wider text-white">[LOGO]</div>
+                        <div class="text-[10px] font-semibold text-amber-400 tracking-widest uppercase">Platform Clip</div>
+                    </div>
+                </button>
+
+                <!-- Desktop Navigation -->
+                <nav id="desktop-nav" class="hidden md:flex items-center gap-1.5">
+                    <button onclick="navigate('home')" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-medium text-zinc-300 hover:text-white hover:bg-zinc-800/70 transition" data-page="home">
+                        <i class="fa-solid fa-house mr-1.5"></i>Beranda Video
+                    </button>
+                    <button onclick="navigate('dashboard')" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-medium text-zinc-300 hover:text-white hover:bg-zinc-800/70 transition" data-page="dashboard">
+                        <i class="fa-solid fa-gauge-high mr-1.5"></i>Dashboard
+                    </button>
+                    <button id="nav-topup" onclick="navigate('topup')" class="nav-btn hidden px-3.5 py-2 rounded-xl text-sm font-medium text-zinc-300 hover:text-white hover:bg-zinc-800/70 transition" data-page="topup">
+                        <i class="fa-solid fa-wallet mr-1.5"></i>Isi Saldo
+                    </button>
+                    <button id="nav-campaign" onclick="navigate('campaign')" class="nav-btn hidden px-3.5 py-2 rounded-xl text-sm font-medium text-zinc-300 hover:text-white hover:bg-zinc-800/70 transition" data-page="campaign">
+                        <i class="fa-solid fa-bullhorn mr-1.5"></i>Buat Kampanye
+                    </button>
+                    <button id="nav-withdraw" onclick="navigate('withdraw')" class="nav-btn hidden px-3.5 py-2 rounded-xl text-sm font-medium text-zinc-300 hover:text-white hover:bg-zinc-800/70 transition" data-page="withdraw">
+                        <i class="fa-solid fa-money-bill-transfer mr-1.5"></i>Penarikan Cliper
+                    </button>
+                </nav>
+
+                <!-- User / Auth Controls -->
+                <div class="flex items-center gap-2.5">
+                    <!-- Saldo Badge (jika sudah login) -->
+                    <div id="header-balance-wrap" class="hidden items-center gap-2 px-3 py-1.5 rounded-xl bg-zinc-900 border border-zinc-700/80">
+                        <i class="fa-solid fa-coins text-amber-400 text-xs"></i>
+                        <span id="header-balance" class="text-xs sm:text-sm font-bold text-white">Rp 0</span>
+                    </div>
+
+                    <!-- Tombol Login/Daftar -->
+                    <button id="btn-open-auth" onclick="openAuthModal()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-obsidian font-bold text-xs sm:text-sm shadow-lg shadow-amber-500/20 transition">
+                        <i class="fa-solid fa-right-to-bracket mr-1.5"></i>Masuk / Daftar
+                    </button>
+
+                    <!-- User Menu Button -->
+                    <div id="header-user-menu" class="hidden items-center gap-2">
+                        <button onclick="navigate('dashboard')" class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-zinc-800/90 hover:bg-zinc-700 border border-zinc-700 text-xs font-semibold transition">
+                            <span id="header-role-badge" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                            <span id="header-user-name" class="max-w-[110px] truncate">Akun</span>
+                        </button>
+                        <button onclick="logout()" title="Keluar / Ganti Akun" class="p-2 rounded-xl bg-zinc-900 hover:bg-red-500/20 hover:text-red-400 border border-zinc-700 text-zinc-400 transition">
+                            <i class="fa-solid fa-arrow-right-from-bracket text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Horizontal Navigation -->
+            <div class="flex md:hidden items-center gap-1.5 overflow-x-auto pb-2.5 pt-1 no-scrollbar">
+                <button onclick="navigate('home')" class="nav-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium bg-zinc-900 text-zinc-300 border border-zinc-800" data-page="home">Beranda</button>
+                <button onclick="navigate('dashboard')" class="nav-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium bg-zinc-900 text-zinc-300 border border-zinc-800" data-page="dashboard">Dashboard</button>
+                <button id="m-nav-topup" onclick="navigate('topup')" class="nav-btn hidden whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium bg-zinc-900 text-zinc-300 border border-zinc-800" data-page="topup">Isi Saldo</button>
+                <button id="m-nav-campaign" onclick="navigate('campaign')" class="nav-btn hidden whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium bg-zinc-900 text-zinc-300 border border-zinc-800" data-page="campaign">Buat Kampanye</button>
+                <button id="m-nav-withdraw" onclick="navigate('withdraw')" class="nav-btn hidden whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium bg-zinc-900 text-zinc-300 border border-zinc-800" data-page="withdraw">Penarikan Cliper</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== KONTEN UTAMA ==================== -->
+    <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- 1. HALAMAN BERANDA (GRID VIDEO SIAP DI-CLIP) -->
+        <section id="page-home" class="page-section space-y-8">
+            <!-- Hero Section Gagah -->
+            <div class="relative rounded-3xl overflow-hidden border border-zinc-800/80 bg-surface hero-glow p-6 sm:p-10 lg:p-14">
+                <div class="absolute -top-24 -right-24 w-72 h-72 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="relative z-10 max-w-3xl space-y-5">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                        Marketplace Video Clipping Terbuka
+                    </div>
+                    <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight">
+                        Ubah Potongan Video Jadi <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-500 to-cyan-400">Jangkauan & Penghasilan</span> Nyata.
+                    </h1>
+                    <p class="text-zinc-400 text-sm sm:text-base leading-relaxed max-w-2xl">
+                        Platform netral yang menghubungkan <strong>Creator / YouTuber</strong>, <strong>Perusahaan</strong>, dan <strong>Individual</strong> dengan para <strong>Cliper</strong> kreatif. Pilih video siap clip, pasang aturan, dan bayar transparan per clip.
+                    </p>
+                    <div class="flex flex-wrap items-center gap-3 pt-2">
+                        <button onclick="openAuthModal()" class="px-6 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-obsidian font-extrabold text-sm shadow-xl shadow-amber-500/20 transition">
+                            Mulai Sekarang <i class="fa-solid fa-arrow-right ml-2"></i>
+                        </button>
+                        <button onclick="document.getElementById('video-grid-section').scrollIntoView({behavior:'smooth'})" class="px-6 py-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-white font-semibold text-sm transition">
+                            Lihat Video Siap Clip
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mini Stats -->
+                <div class="relative z-10 grid grid-cols-2 sm:grid-cols-4 gap-3 mt-8 pt-6 border-t border-zinc-800/80">
+                    <div class="bg-zinc-950/60 border border-zinc-800 rounded-2xl p-3.5">
+                        <div class="text-[11px] text-zinc-400">Kampanye Aktif</div>
+                        <div id="stat-total-campaigns" class="text-xl font-extrabold text-white mt-0.5">6</div>
+                    </div>
+                    <div class="bg-zinc-950/60 border border-zinc-800 rounded-2xl p-3.5">
+                        <div class="text-[11px] text-zinc-400">Tarif Minimal Creator</div>
+                        <div class="text-xl font-extrabold text-amber-400 mt-0.5">Rp 2.500</div>
+                    </div>
+                    <div class="bg-zinc-950/60 border border-zinc-800 rounded-2xl p-3.5">
+                        <div class="text-[11px] text-zinc-400">Tarif Minimal Perusahaan</div>
+                        <div class="text-xl font-extrabold text-cyan-400 mt-0.5">Rp 5.000</div>
+                    </div>
+                    <div class="bg-zinc-950/60 border border-zinc-800 rounded-2xl p-3.5">
+                        <div class="text-[11px] text-zinc-400">Tarik Saldo Cliper</div>
+                        <div class="text-xl font-extrabold text-emerald-400 mt-0.5">Mulai 10rb</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filter & Grid Video -->
+            <div id="video-grid-section" class="space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-white">Deretan Video Siap Di-Clip</h2>
+                        <p class="text-xs sm:text-sm text-zinc-400">Pilih kampanye sesuai kategori, cek aturan wajib, dan ambil clip sekarang.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <select id="filter-role-type" onchange="renderVideoGrid()" class="bg-surface border border-zinc-700 text-xs sm:text-sm rounded-xl px-3.5 py-2 text-white focus:outline-none focus:border-amber-500">
+                            <option value="ALL">Semua Pengiklan</option>
+                            <option value="PERUSAHAAN">Perusahaan</option>
+                            <option value="CREATOR">Creator / YouTuber</option>
+                            <option value="INDIVIDUAL">Individual</option>
+                        </select>
+                        <input id="filter-search" oninput="renderVideoGrid()" type="text" placeholder="Cari judul atau kategori..." class="bg-surface border border-zinc-700 text-xs sm:text-sm rounded-xl px-3.5 py-2 text-white placeholder-zinc-500 focus:outline-none focus:border-amber-500 w-full sm:w-56">
+                    </div>
+                </div>
+
+                <!-- Grid Kartu Video -->
+                <div id="video-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- Dirender oleh JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. HALAMAN PEMILIHAN PERAN ("APA OPSI ANDA?") -->
+        <section id="page-role-select" class="page-section hidden max-w-4xl mx-auto space-y-6">
+            <div class="text-center space-y-2">
+                <span class="px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-bold">Langkah Setelah Masuk</span>
+                <h2 class="text-2xl sm:text-4xl font-black text-white">Apa opsi Anda?</h2>
+                <p class="text-zinc-400 text-sm max-w-xl mx-auto">Pilih peran Anda di [LOGO] Platform Clip untuk melanjutkan pengaturan akun yang sesuai.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                <!-- Opsi 1: CREATOR / YOUTUBER -->
+                <button onclick="selectRole('CREATOR')" class="text-left p-6 rounded-2xl bg-surface border border-zinc-800 gold-border-hover transition group">
+                    <div class="w-12 h-12 rounded-2xl bg-red-500/15 border border-red-500/30 flex items-center justify-center text-red-400 text-xl mb-4 group-hover:scale-110 transition">
+                        <i class="fa-brands fa-youtube"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-white">CREATOR / YOUTUBER</h3>
+                    <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">Promosikan video/channel Anda melalui ratusan cliper. Tarif minimal <strong>Rp 2.500 / clip</strong>.</p>
+                </button>
+
+                <!-- Opsi 2: PERUSAHAAN -->
+                <button onclick="selectRole('PERUSAHAAN')" class="text-left p-6 rounded-2xl bg-surface border border-zinc-800 gold-border-hover transition group">
+                    <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400 text-xl mb-4 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-building"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-white">PERUSAHAAN</h3>
+                    <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">Iklankan produk, layanan, atau lokasi fisik bisnis Anda. Tarif minimal <strong>Rp 5.000 / clip</strong>.</p>
+                </button>
+
+                <!-- Opsi 3: INDIVIDUAL -->
+                <button onclick="selectRole('INDIVIDUAL')" class="text-left p-6 rounded-2xl bg-surface border border-zinc-800 gold-border-hover transition group">
+                    <div class="w-12 h-12 rounded-2xl bg-violet-500/15 border border-violet-500/30 flex items-center justify-center text-violet-400 text-xl mb-4 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-user-tie"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-white">INDIVIDUAL</h3>
+                    <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">Untuk penjual perorangan, UMKM, atau personal brand. Tarif minimal <strong>Rp 2.500 / clip</strong>.</p>
+                </button>
+
+                <!-- Opsi 4: CLIPERS -->
+                <button onclick="selectRole('CLIPER')" class="text-left p-6 rounded-2xl bg-surface border border-zinc-800 gold-border-hover transition group">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-xl mb-4 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-scissors"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-white">CLIPERS</h3>
+                    <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">Potong & unggah video kampanye ke sosmed Anda. Dapatkan penghasilan & tarik mulai <strong>Rp 10.000</strong>.</p>
+                </button>
+            </div>
+        </section>
+
+        <!-- 3. ONBOARDING PERUSAHAAN & INDIVIDUAL (MULTI-STEP) -->
+        <section id="page-onboarding-business" class="page-section hidden max-w-xl mx-auto">
+            <div class="rounded-3xl bg-surface border border-zinc-800 p-6 sm:p-8 space-y-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <span id="ob-biz-role-label" class="text-[11px] font-bold text-amber-400 uppercase tracking-wider">PERUSAHAAN</span>
+                        <h2 class="text-xl font-extrabold text-white">Lengkapi Profil Bisnis Anda</h2>
+                    </div>
+                    <span id="ob-biz-step-indicator" class="text-xs font-bold px-3 py-1 rounded-full bg-zinc-800 text-zinc-300">Langkah 1 / 4</span>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="w-full h-1.5 bg-zinc-800 rounded-full overflow-hidden">
+                    <div id="ob-biz-progress" class="h-full bg-gradient-to-r from-amber-500 to-cyan-400 transition-all duration-300" style="width: 25%"></div>
+                </div>
+
+                <!-- Step 1 -->
+                <div id="ob-biz-step-1" class="space-y-4">
+                    <label class="block text-sm font-bold text-white">1. Apa nama bisnis Anda?</label>
+                    <input id="ob-biz-name" type="text" placeholder="Contoh: Kopi Nusantara / Toko Maju Jaya" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-500">
+                </div>
+
+                <!-- Step 2 -->
+                <div id="ob-biz-step-2" class="hidden space-y-4">
+                    <label class="block text-sm font-bold text-white">2. Masukkan situs web Anda</label>
+                    <input id="ob-biz-website" type="url" placeholder="https://www.bisnisanda.com" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-500">
+                </div>
+
+                <!-- Step 3 -->
+                <div id="ob-biz-step-3" class="hidden space-y-4">
+                    <label class="block text-sm font-bold text-white">3. Apa produk Anda? (Pilih kategori lengkap)</label>
+                    <select id="ob-biz-category" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-500">
+                        <option value="Makanan & Minuman">Makanan & Minuman</option>
+                        <option value="Pakaian & Fashion">Pakaian & Fashion</option>
+                        <option value="Cosmetics & Skincare">Cosmetics & Skincare</option>
+                        <option value="Kendaraan & Otomotif">Kendaraan & Otomotif</option>
+                        <option value="Handphone & Gadget">Handphone & Gadget</option>
+                        <option value="Komputer & Elektronik">Komputer & Elektronik</option>
+                        <option value="Properti">Properti</option>
+                        <option value="Kesehatan">Kesehatan</option>
+                        <option value="Pendidikan">Pendidikan</option>
+                        <option value="Aplikasi/Software">Aplikasi / Software</option>
+                        <option value="Wisata & Travel">Wisata & Travel</option>
+                        <option value="Hiburan">Hiburan</option>
+                        <option value="Jasa & Lainnya">Jasa & Lainnya</option>
+                    </select>
+                </div>
+
+                <!-- Step 4 -->
+                <div id="ob-biz-step-4" class="hidden space-y-3">
+                    <label class="block text-sm font-bold text-white">4. Apa sasaran utama untuk iklan clip Anda?</label>
+                    <label class="flex items-start gap-3 p-3.5 rounded-xl bg-zinc-950 border border-zinc-700 cursor-pointer hover:border-amber-500 transition">
+                        <input type="radio" name="ob-biz-goal" value="Dapatkan lebih banyak panggilan" checked class="mt-1 accent-amber-500">
+                        <span class="text-sm text-zinc-200 font-medium">Dapatkan lebih banyak panggilan</span>
+                    </label>
+                    <label class="flex items-start gap-3 p-3.5 rounded-xl bg-zinc-950 border border-zinc-700 cursor-pointer hover:border-amber-500 transition">
+                        <input type="radio" name="ob-biz-goal" value="Dapatkan lebih banyak penjualan / prospek" class="mt-1 accent-amber-500">
+                        <span class="text-sm text-zinc-200 font-medium">Dapatkan lebih banyak penjualan / prospek</span>
+                    </label>
+                    <label class="flex items-start gap-3 p-3.5 rounded-xl bg-zinc-950 border border-zinc-700 cursor-pointer hover:border-amber-500 transition">
+                        <input type="radio" name="ob-biz-goal" value="Dapatkan lebih banyak kunjungan ke lokasi fisik Anda" class="mt-1 accent-amber-500">
+                        <span class="text-sm text-zinc-200 font-medium">Dapatkan lebih banyak kunjungan ke lokasi fisik Anda</span>
+                    </label>
+                </div>
+
+                <div class="flex items-center justify-between pt-2">
+                    <button id="ob-biz-prev" onclick="obBizStep(-1)" class="px-4 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-white transition">Kembali</button>
+                    <button id="ob-biz-next" onclick="obBizStep(1)" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 text-obsidian text-xs font-extrabold transition">Lanjut</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. ONBOARDING CREATOR / YOUTUBER -->
+        <section id="page-onboarding-creator" class="page-section hidden max-w-xl mx-auto">
+            <div class="rounded-3xl bg-surface border border-zinc-800 p-6 sm:p-8 space-y-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <span class="text-[11px] font-bold text-red-400 uppercase tracking-wider">CREATOR / YOUTUBER</span>
+                        <h2 class="text-xl font-extrabold text-white">Atur Channel Anda</h2>
+                    </div>
+                    <span id="ob-cr-step-indicator" class="text-xs font-bold px-3 py-1 rounded-full bg-zinc-800 text-zinc-300">Langkah 1 / 3</span>
+                </div>
+
+                <div class="w-full h-1.5 bg-zinc-800 rounded-full overflow-hidden">
+                    <div id="ob-cr-progress" class="h-full bg-gradient-to-r from-red-500 to-amber-400 transition-all duration-300" style="width: 33%"></div>
+                </div>
+
+                <!-- Step 1 -->
+                <div id="ob-cr-step-1" class="space-y-4">
+                    <label class="block text-sm font-bold text-white">1. Masukkan situs web / link channel Anda</label>
+                    <input id="ob-cr-website" type="url" placeholder="https://youtube.com/@ChannelAnda" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-500">
+                </div>
+
+                <!-- Step 2 -->
+                <div id="ob-cr-step-2" class="hidden space-y-4">
+                    <label class="block text-sm font-bold text-white">2. Apa kategori channel Anda?</label>
+                    <select id="ob-cr-category" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-500">
+                        <option value="Game">Game</option>
+                        <option value="Hiburan/Komedi">Hiburan / Komedi</option>
+                        <option value="Vlog/Lifestyle">Vlog / Lifestyle</option>
+                        <option value="Edukasi">Edukasi</option>
+                        <option value="Teknologi">Teknologi</option>
+                        <option value="Musik">Musik</option>
+                        <option value="Animasi">Animasi</option>
+                        <option value="Olahraga">Olahraga</option>
+                        <option value="Kuliner">Kuliner</option>
+                        <option value="Berita/Podcast">Berita / Podcast</option>
+                        <option value="Otomotif">Otomotif</option>
+                        <option value="Review Produk">Review Produk</option>
+                        <option value="Lainnya">Lainnya</option>
+                    </select>
+                </div>
+
+                <!-- Step 3 -->
+                <div id="ob-cr-step-3" class="hidden space-y-3">
+                    <label class="block text-sm font-bold text-white">3. Apa sasaran utama untuk iklan clip Anda?</label>
+                    <label class="flex items-start gap-3 p-3.5 rounded-xl bg-zinc-950 border border-zinc-700 cursor-pointer hover:border-amber-500 transition">
+                        <input type="radio" name="ob-cr-goal" value="Dapatkan lebih banyak penayangan dan engagement di YouTube" checked class="mt-1 accent-amber-500">
+                        <span class="text-sm text-zinc-200 font-medium">Dapatkan lebih banyak penayangan dan engagement di YouTube</span>
+                    </label>
+                    <label class="flex items-start gap-3 p-3.5 rounded-xl bg-zinc-950 border border-zinc-700 cursor-pointer hover:border-amber-500 transition">
+                        <input type="radio" name="ob-cr-goal" value="Dapatkan lebih banyak penayangan dan follower di TikTok" class="mt-1 accent-amber-500">
+                        <span class="text-sm text-zinc-200 font-medium">Dapatkan lebih banyak penayangan dan follower di TikTok</span>
+                    </label>
+                    <label class="flex items-start gap-3 p-3.5 rounded-xl bg-zinc-950 border border-zinc-700 cursor-pointer hover:border-amber-500 transition">
+                        <input type="radio" name="ob-cr-goal" value="Dapatkan lebih banyak penayangan dan follower di Instagram" class="mt-1 accent-amber-500">
+                        <span class="text-sm text-zinc-200 font-medium">Dapatkan lebih banyak penayangan dan follower di Instagram</span>
+                    </label>
+                </div>
+
+                <div class="flex items-center justify-between pt-2">
+                    <button id="ob-cr-prev" onclick="obCrStep(-1)" class="px-4 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-white transition">Kembali</button>
+                    <button id="ob-cr-next" onclick="obCrStep(1)" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 text-obsidian text-xs font-extrabold transition">Lanjut</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. ONBOARDING CLIPER -->
+        <section id="page-onboarding-cliper" class="page-section hidden max-w-xl mx-auto">
+            <div class="rounded-3xl bg-surface border border-zinc-800 p-6 sm:p-8 space-y-5">
+                <div>
+                    <span class="text-[11px] font-bold text-emerald-400 uppercase tracking-wider">CLIPER</span>
+                    <h2 class="text-xl font-extrabold text-white">Daftar Profil Cliper Anda</h2>
+                    <p class="text-xs text-zinc-400 mt-1">Isi nama clip dan tautan media sosial Anda untuk langsung masuk ke Dashboard Cliper.</p>
+                </div>
+
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-zinc-300 mb-1.5">Masukkan nama clip Anda *</label>
+                        <input id="ob-cl-name" type="text" placeholder="Contoh: KlipViralID" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-emerald-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-zinc-300 mb-1.5"><i class="fa-brands fa-youtube text-red-400 mr-1.5"></i>Link YouTube Shorts</label>
+                        <input id="ob-cl-yt" type="url" placeholder="https://youtube.com/@namaclip" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-zinc-300 mb-1.5"><i class="fa-brands fa-tiktok text-cyan-400 mr-1.5"></i>Link TikTok</label>
+                        <input id="ob-cl-tt" type="url" placeholder="https://tiktok.com/@namaclip" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-zinc-300 mb-1.5"><i class="fa-brands fa-instagram text-pink-400 mr-1.5"></i>Link Instagram Reels</label>
+                        <input id="ob-cl-ig" type="url" placeholder="https://instagram.com/namaclip" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-500">
+                    </div>
+                </div>
+
+                <button onclick="completeCliperOnboarding()" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-obsidian font-extrabold text-sm transition">
+                    Masuk ke Dashboard Cliper <i class="fa-solid fa-arrow-right ml-1.5"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- 6. DASHBOARD (MENYESUAIKAN PERAN) -->
+        <section id="page-dashboard" class="page-section hidden space-y-6">
+            <div id="dashboard-content">
+                <!-- Dirender otomatis berdasarkan role -->
+            </div>
+        </section>
+
+        <!-- 7. ISI SALDO / TOP-UP (CREATOR, PERUSAHAAN, INDIVIDUAL) -->
+        <section id="page-topup" class="page-section hidden max-w-3xl mx-auto space-y-6">
+            <div>
+                <h2 class="text-2xl font-black text-white">Isi Saldo (Top-Up)</h2>
+                <p class="text-xs sm:text-sm text-zinc-400">Minimal pengisian saldo <strong>Rp 100.000</strong>. Saldo otomatis masuk ke akun Anda setelah konfirmasi.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- Form Nominal & Kalkulasi Potongan -->
+                <div class="rounded-3xl bg-surface border border-zinc-800 p-6 space-y-5">
+                    <div>
+                        <label class="block text-xs font-bold text-zinc-300 mb-2">Masukkan Nominal Top-Up (Rp)</label>
+                        <input id="topup-amount" oninput="calcTopupFee()" type="number" min="100000" max="100000000" value="100000" step="10000" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-4 py-3 text-lg font-extrabold text-amber-400 focus:outline-none focus:border-amber-500">
+                        <div class="flex flex-wrap gap-2 mt-2.5">
+                            <button onclick="setTopupAmount(100000)" class="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-zinc-200">100rb</button>
+                            <button onclick="setTopupAmount(500000)" class="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-zinc-200">500rb</button>
+                            <button onclick="setTopupAmount(1000000)" class="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-zinc-200">1 Jt</button>
+                            <button onclick="setTopupAmount(5000000)" class="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-zinc-200">5 Jt</button>
+                        </div>
+                    </div>
+
+                    <!-- Rincian Potongan Real-time -->
+                    <div class="rounded-2xl bg-zinc-950 border border-zinc-800 p-4 space-y-2.5 text-sm">
+                        <div class="flex justify-between text-zinc-400">
+                            <span>Nominal Top-Up</span>
+                            <span id="topup-gross" class="font-semibold text-white">Rp 100.000</span>
+                        </div>
+                        <div class="flex justify-between text-zinc-400">
+                            <span>Biaya Admin (<span id="topup-fee-pct">3%</span>)</span>
+                            <span id="topup-fee" class="font-semibold text-red-400">- Rp 3.000</span>
+                        </div>
+                        <div class="border-t border-zinc-800 pt-2.5 flex justify-between items-center">
+                            <span class="font-bold text-white">Saldo Masuk Bersih</span>
+                            <span id="topup-net" class="text-lg font-black text-emerald-400">Rp 97.000</span>
+                        </div>
+                    </div>
+
+                    <div class="text-[11px] text-zinc-500 space-y-1">
+                        <div>• Rp 100.000 – Rp 500.000: potongan <strong>3%</strong></div>
+                        <div>• Di atas Rp 500.000 s.d. &lt; Rp 5.000.000: potongan <strong>4%</strong></div>
+                        <div>• Rp 5.000.000 – Rp 100.000.000: potongan <strong>11%</strong></div>
+                    </div>
+                </div>
+
+                <!-- Metode Pembayaran Admin Web -->
+                <div class="rounded-3xl bg-surface border border-zinc-800 p-6 space-y-5">
+                    <h3 class="text-sm font-extrabold text-white">Rekening Tujuan Pembayaran</h3>
+
+                    <!-- SeaBank -->
+                    <div class="p-4 rounded-2xl bg-zinc-950 border border-zinc-700/80 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-amber-400 uppercase">Transfer Bank</span>
+                            <span class="text-xs font-extrabold text-white">SeaBank</span>
+                        </div>
+                        <div class="flex items-center justify-between bg-zinc-900 px-3 py-2 rounded-xl">
+                            <span class="font-mono text-base font-bold text-white tracking-wider">00000000</span>
+                            <button onclick="copyText('00000000')" class="text-xs font-bold text-amber-400 hover:text-amber-300">
+                                <i class="fa-regular fa-copy mr-1"></i>Salin
+                            </button>
+                        </div>
+                        <div class="text-xs text-zinc-400">A/N: <strong class="text-zinc-200">(Nama Pemilik Rekening)</strong></div>
+                    </div>
+
+                    <!-- QRIS Placeholder -->
+                    <div class="p-4 rounded-2xl bg-zinc-950 border border-zinc-700/80 flex flex-col items-center text-center gap-2">
+                        <span class="text-xs font-bold text-cyan-400 uppercase">Atau Scan QRIS</span>
+                        <div class="w-32 h-32 rounded-xl bg-white p-2 flex items-center justify-center">
+                            <div class="w-full h-full border-2 border-dashed border-zinc-400 rounded-lg flex flex-col items-center justify-center text-zinc-700">
+                                <i class="fa-solid fa-qrcode text-4xl"></i>
+                                <span class="text-[9px] font-bold mt-1">QRIS ADMIN</span>
+                            </div>
+                        </div>
+                        <span class="text-[11px] text-zinc-400">Mendukung semua e-Wallet & Mobile Banking</span>
+                    </div>
+
+                    <button onclick="confirmTopup()" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-obsidian font-extrabold text-sm shadow-lg shadow-amber-500/20 transition">
+                        <i class="fa-solid fa-circle-check mr-1.5"></i>Konfirmasi Sudah Bayar
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. BUAT KAMPANYE BARU -->
+        <section id="page-campaign" class="page-section hidden max-w-2xl mx-auto space-y-6">
+            <div>
+                <h2 class="text-2xl font-black text-white">Buat Kampanye Clip Baru</h2>
+                <p class="text-xs sm:text-sm text-zinc-400">Budget kampanye akan otomatis memotong saldo akun Anda, dan video langsung tayang di Beranda.</p>
+            </div>
+
+            <div class="rounded-3xl bg-surface border border-zinc-800 p-6 sm:p-8 space-y-5">
+                <div class="flex items-center justify-between p-3.5 rounded-2xl bg-zinc-950 border border-zinc-800">
+                    <span class="text-xs text-zinc-400">Saldo Tersedia Saat Ini:</span>
+                    <span id="campaign-current-balance" class="text-base font-extrabold text-amber-400">Rp 0</span>
+                </div>
+
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-zinc-300 mb-1.5">Judul Kampanye / Target Produk atau Channel *</label>
+                        <input id="camp-title" type="text" placeholder="Contoh: Promo Kopi Susu Gula Aren / Highlight Turnamen Game" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-zinc-300 mb-1.5">Link Video Sumber yang Wajib Di-Clip *</label>
+                        <input id="camp-video-url" type="url" placeholder="https://youtube.com/watch?v=..." class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-zinc-300 mb-1.5">Kategori</label>
+                        <input id="camp-category" type="text" placeholder="Contoh: Makanan & Minuman / Game / Review Produk" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-zinc-300 mb-1.5">Deskripsi & Aturan Wajib untuk Cliper *</label>
+                        <textarea id="camp-rules" rows="3" placeholder="Misal: Durasi minimal 30 detik, wajib tag akun resmi, dilarang mengandung kata kasar..." class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500"></textarea>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-zinc-300 mb-1.5">
+                                Tarif per Clip (Rp) *
+                                <span id="camp-min-rate-hint" class="text-amber-400">(Min Rp 2.500)</span>
+                            </label>
+                            <input id="camp-rate" type="number" step="500" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-4 py-2.5 text-sm font-bold text-white focus:outline-none focus:border-amber-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-zinc-300 mb-1.5">Total Budget Kampanye (Rp) *</label>
+                            <input id="camp-budget" type="number" step="10000" value="100000" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-4 py-2.5 text-sm font-bold text-emerald-400 focus:outline-none focus:border-amber-500">
+                        </div>
+                    </div>
+                </div>
+
+                <button onclick="publishCampaign()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-obsidian font-extrabold text-sm shadow-lg shadow-amber-500/20 transition">
+                    <i class="fa-solid fa-rocket mr-1.5"></i>Publikasikan Kampanye & Potong Saldo
+                </button>
+            </div>
+        </section>
+
+        <!-- 9. PENARIKAN SALDO CLIPER -->
+        <section id="page-withdraw" class="page-section hidden max-w-2xl mx-auto space-y-6">
+            <div>
+                <h2 class="text-2xl font-black text-white">Penarikan Saldo Cliper</h2>
+                <p class="text-xs sm:text-sm text-zinc-400">Wajib verifikasi identitas (KTP / Kartu Pelajar / SIM) saat menarik dana.</p>
+            </div>
+
+            <div class="rounded-3xl bg-surface border border-zinc-800 p-6 sm:p-8 space-y-5">
+                <div class="flex items-center justify-between p-4 rounded-2xl bg-zinc-950 border border-zinc-800">
+                    <span class="text-xs text-zinc-400">Saldo Penghasilan Cliper</span>
+                    <span id="wd-current-balance" class="text-xl font-black text-emerald-400">Rp 0</span>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-zinc-300 mb-1.5">Nominal Penarikan (Minimal Rp 10.000)</label>
+                    <input id="wd-amount" oninput="calcWithdrawFee()" type="number" min="10000" value="50000" step="5000" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-4 py-3 text-lg font-extrabold text-emerald-400 focus:outline-none focus:border-emerald-500">
+                </div>
+
+                <!-- Rincian Potongan Cliper -->
+                <div class="rounded-2xl bg-zinc-950 border border-zinc-800 p-4 space-y-2 text-sm">
+                    <div class="flex justify-between text-zinc-400">
+                        <span>Nominal Kotor</span>
+                        <span id="wd-gross" class="font-semibold text-white">Rp 50.000</span>
+                    </div>
+                    <div class="flex justify-between text-zinc-400">
+                        <span>Biaya Potongan (<span id="wd-fee-pct">1,5%</span>)</span>
+                        <span id="wd-fee" class="font-semibold text-red-400">- Rp 750</span>
+                    </div>
+                    <div class="border-t border-zinc-800 pt-2 flex justify-between items-center">
+                        <span class="font-bold text-white">Nominal Bersih Diterima</span>
+                        <span id="wd-net" class="text-lg font-black text-emerald-400">Rp 49.250</span>
+                    </div>
+                    <p class="text-[11px] text-zinc-500 pt-1">
+                        * Penarikan minimal Rp 10.000 dikenakan 0,3% • Di bawah Rp 100.000 dikenakan 1,5%.
+                    </p>
+                </div>
+
+                <!-- Wajib Verifikasi Identitas -->
+                <div class="border-t border-zinc-800 pt-5 space-y-4">
+                    <h3 class="text-sm font-extrabold text-amber-400"><i class="fa-solid fa-id-card mr-1.5"></i>Verifikasi Identitas Wajib</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-zinc-300 mb-1.5">Jenis Identitas</label>
+                            <select id="wd-id-type" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-500">
+                                <option value="KTP">KTP</option>
+                                <option value="Kartu Pelajar">Kartu Pelajar</option>
+                                <option value="SIM">SIM</option>
+                                <option value="Identitas Lainnya">Identitas Lainnya</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-zinc-300 mb-1.5">Nomor Identitas *</label>
+                            <input id="wd-id-number" type="text" placeholder="3201xxxxxxxxxxxx" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-500">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-zinc-300 mb-1.5">Upload Foto Identitas (Simulasi) *</label>
+                        <input id="wd-id-file" type="file" accept="image/*" class="w-full text-xs text-zinc-400 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-zinc-800 file:text-white hover:file:bg-zinc-700">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-zinc-300 mb-1.5">Tujuan Bank / e-Wallet</label>
+                        <input id="wd-bank-dest" type="text" placeholder="Contoh: DANA / SeaBank 0812xxxx a/n Nama Anda" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-500">
+                    </div>
+                </div>
+
+                <button onclick="submitWithdraw()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-obsidian font-extrabold text-sm transition">
+                    Ajukan Penarikan Saldo
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== MODAL LOGIN / DAFTAR ==================== -->
+    <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+        <div class="w-full max-w-md rounded-3xl bg-surface border border-zinc-700/80 p-6 sm:p-8 space-y-6 relative">
+            <button onclick="closeAuthModal()" class="absolute top-5 right-5 text-zinc-400 hover:text-white">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+
+            <div class="text-center space-y-1.5">
+                <div class="w-12 h-12 mx-auto rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-obsidian text-xl font-black mb-2">
+                    <i class="fa-solid fa-scissors"></i>
+                </div>
+                <h3 class="text-xl font-black text-white">Masuk atau Daftar</h3>
+                <p class="text-xs text-zinc-400">Pilih metode autentikasi cepat di bawah ini (simulasi).</p>
+            </div>
+
+            <div class="space-y-3">
+                <button onclick="simulateLogin('Google')" class="w-full flex items-center justify-center gap-3 py-3 px-4 rounded-xl bg-white hover:bg-zinc-200 text-zinc-900 font-bold text-sm transition">
+                    <i class="fa-brands fa-google text-red-500 text-base"></i>
+                    Lanjutkan dengan Google
+                </button>
+                <button onclick="simulateLogin('Facebook')" class="w-full flex items-center justify-center gap-3 py-3 px-4 rounded-xl bg-[#1877F2] hover:bg-[#166fe5] text-white font-bold text-sm transition">
+                    <i class="fa-brands fa-facebook text-base"></i>
+                    Lanjutkan dengan Facebook
+                </button>
+                <button onclick="simulateLogin('iOS / Apple')" class="w-full flex items-center justify-center gap-3 py-3 px-4 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-white font-bold text-sm transition">
+                    <i class="fa-brands fa-apple text-lg"></i>
+                    Lanjutkan dengan iOS (Apple)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL DETAIL VIDEO ==================== -->
+    <div id="video-detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+        <div class="w-full max-w-lg rounded-3xl bg-surface border border-zinc-700/80 overflow-hidden relative">
+            <button onclick="closeVideoDetail()" class="absolute top-4 right-4 z-10 w-8 h-8 rounded-full bg-black/60 text-white hover:bg-black flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="video-detail-content">
+                <!-- Dirender JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="border-t border-zinc-800/80 py-6 mt-12">
+        <div class="max-w-7xl mx-auto px-4 text-center text-xs text-zinc-500">
+            [LOGO] Platform Clip — Antarmuka Simulasi Marketplace Video Clipping • Seluruh data disimpan secara lokal di browser Anda.
+        </div>
+    </footer>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // Format Rupiah
+        function formatRp(num) {
+            return 'Rp ' + Math.round(num || 0).toLocaleString('id-ID');
+        }
+
+        // Toast Notification (pengganti alert)
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = {
+                success: 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300',
+                error: 'bg-red-500/15 border-red-500/40 text-red-300',
+                info: 'bg-amber-500/15 border-amber-500/40 text-amber-300'
+            };
+            toast.className = `pointer-events-auto px-4 py-3 rounded-xl border backdrop-blur-md text-xs font-semibold shadow-xl flex items-center gap-2.5 ${colors[type] || colors.info}`;
+            const icon = type === 'success' ? 'fa-circle-check' : type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-info';
+            toast.innerHTML = `<i class="fa-solid ${icon} text-sm"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s';
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        // Default Seed Campaigns
+        const DEFAULT_CAMPAIGNS = [
+            {
+                id: 'camp-1',
+                title: 'Highlight Turnamen Esports Nasional 2026',
+                ownerName: 'ProArena Gaming',
+                roleType: 'CREATOR',
+                category: 'Game',
+                rate: 2500,
+                budgetTotal: 500000,
+                budgetRemaining: 375000,
+                videoUrl: 'https://youtube.com/watch?v=demo1',
+                rules: 'Durasi minimal 30 detik. Wajib menampilkan momen clutch dan tag akun resmi. Dilarang menambahkan musik berhak cipta.',
+                gradient: 'from-violet-600 via-fuchsia-600 to-amber-500',
+                icon: 'fa-gamepad'
+            },
+            {
+                id: 'camp-2',
+                title: 'Peluncuran Serum Glowing Terbaru',
+                ownerName: 'Lumina Skincare Corp',
+                roleType: 'PERUSAHAAN',
+                category: 'Cosmetics & Skincare',
+                rate: 5000,
+                budgetTotal: 1000000,
+                budgetRemaining: 820000,
+                videoUrl: 'https://youtube.com/watch?v=demo2',
+                rules: 'Wajib tampilkan before-after dari video sumber. Sertakan caption ajakan cek keranjang atau kunjungi toko fisik.',
+                gradient: 'from-cyan-500 via-blue-600 to-indigo-600',
+                icon: 'fa-sparkles'
+            },
+            {
+                id: 'camp-3',
+                title: 'Review Jujur Smartphone Flagship 2026',
+                ownerName: 'TechID Channel',
+                roleType: 'CREATOR',
+                category: 'Teknologi',
+                rate: 3000,
+                budgetTotal: 450000,
+                budgetRemaining: 290000,
+                videoUrl: 'https://youtube.com/watch?v=demo3',
+                rules: 'Potong bagian tes kamera dan performa gaming. Wajib subtitle Bahasa Indonesia yang rapi.',
+                gradient: 'from-amber-500 via-orange-600 to-red-600',
+                icon: 'fa-mobile-screen'
+            },
+            {
+                id: 'camp-4',
+                title: 'Promo Grand Opening Kopi Nusantara',
+                ownerName: 'Kopi Nusantara Group',
+                roleType: 'PERUSAHAAN',
+                category: 'Makanan & Minuman',
+                rate: 5000,
+                budgetTotal: 750000,
+                budgetRemaining: 600000,
+                videoUrl: 'https://youtube.com/watch?v=demo4',
+                rules: 'Fokus pada suasana kafe dan promo beli 1 gratis 1. Tambahkan lokasi kota pada teks layar.',
+                gradient: 'from-emerald-500 via-teal-600 to-cyan-600',
+                icon: 'fa-mug-hot'
+            },
+            {
+                id: 'camp-5',
+                title: 'Podcast Ngobrol Bisnis Dari Nol',
+                ownerName: 'Budi Santoso',
+                roleType: 'INDIVIDUAL',
+                category: 'Pendidikan',
+                rate: 2500,
+                budgetTotal: 250000,
+                budgetRemaining: 195000,
+                videoUrl: 'https://youtube.com/watch?v=demo5',
+                rules: 'Ambil potongan kalimat paling inspiratif (durasi 45-60 detik). Gunakan hook besar di awal video.',
+                gradient: 'from-rose-500 via-pink-600 to-purple-600',
+                icon: 'fa-microphone-lines'
+            },
+            {
+                id: 'camp-6',
+                title: 'Test Drive Mobil Listrik Perkotaan',
+                ownerName: 'AutoDrive Indonesia',
+                roleType: 'PERUSAHAAN',
+                category: 'Kendaraan & Otomotif',
+                rate: 5500,
+                budgetTotal: 1100000,
+                budgetRemaining: 935000,
+                videoUrl: 'https://youtube.com/watch?v=demo6',
+                rules: 'Tampilkan fitur interior dan jarak tempuh. Cantumkan ajakan jadwal test drive di dealer terdekat.',
+                gradient: 'from-slate-600 via-zinc-700 to-amber-600',
+                icon: 'fa-car-side'
+            }
+        ];
+
+        // State Management (localStorage)
+        let state = {
+            user: null, // { provider, role, name, balance, profile, cliperEarnings, history }
+            campaigns: []
+        };
+
+        let obBizCurrentStep = 1;
+        let obCrCurrentStep = 1;
+
+        function loadState() {
+            const saved = localStorage.getItem('platform_clip_state_v1');
+            if (saved) {
+                try {
+                    state = JSON.parse(saved);
+                    if (!state.campaigns || !state.campaigns.length) state.campaigns = DEFAULT_CAMPAIGNS;
+                } catch (e) {
+                    state.campaigns = DEFAULT_CAMPAIGNS;
+                }
+            } else {
+                state.campaigns = DEFAULT_CAMPAIGNS;
+            }
+        }
+
+        function saveState() {
+            localStorage.setItem('platform_clip_state_v1', JSON.stringify(state));
+            updateHeaderUI();
+        }
+
+        // Navigation
+        function navigate(pageId) {
+            // Guards
+            if (['dashboard', 'topup', 'campaign', 'withdraw'].includes(pageId) && !state.user) {
+                openAuthModal();
+                showToast('Silakan masuk atau daftar terlebih dahulu.', 'info');
+                return;
+            }
+            if (pageId === 'dashboard' && state.user && !state.user.role) {
+                pageId = 'role-select';
+            }
+
+            document.querySelectorAll('.page-section').forEach(el => el.classList.add('hidden'));
+            const target = document.getElementById('page-' + pageId);
+            if (target) target.classList.remove('hidden');
+
+            // Update active nav highlight
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.page === pageId) {
+                    btn.classList.add('text-amber-400', 'bg-zinc-800/90');
+                    btn.classList.remove('text-zinc-300');
+                } else {
+                    btn.classList.remove('text-amber-400', 'bg-zinc-800/90');
+                    btn.classList.add('text-zinc-300');
+                }
+            });
+
+            if (pageId === 'home') renderVideoGrid();
+            if (pageId === 'dashboard') renderDashboard();
+            if (pageId === 'topup') calcTopupFee();
+            if (pageId === 'campaign') prepareCampaignForm();
+            if (pageId === 'withdraw') prepareWithdrawForm();
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function updateHeaderUI() {
+            const btnAuth = document.getElementById('btn-open-auth');
+            const userMenu = document.getElementById('header-user-menu');
+            const balWrap = document.getElementById('header-balance-wrap');
+            const balText = document.getElementById('header-balance');
+            const userName = document.getElementById('header-user-name');
+
+            const navTopup = document.getElementById('nav-topup');
+            const navCamp = document.getElementById('nav-campaign');
+            const navWd = document.getElementById('nav-withdraw');
+            const mNavTopup = document.getElementById('m-nav-topup');
+            const mNavCamp = document.getElementById('m-nav-campaign');
+            const mNavWd = document.getElementById('m-nav-withdraw');
+
+            if (state.user) {
+                btnAuth.classList.add('hidden');
+                userMenu.classList.remove('hidden');
+                userMenu.classList.add('flex');
+                balWrap.classList.remove('hidden');
+                balWrap.classList.add('flex');
+                balText.textContent = formatRp(state.user.balance || 0);
+                userName.textContent = state.user.name || state.user.role || 'Akun';
+
+                if (state.user.role === 'CLIPER') {
+                    navTopup.classList.add('hidden');
+                    navCamp.classList.add('hidden');
+                    navWd.classList.remove('hidden');
+                    mNavTopup.classList.add('hidden');
+                    mNavCamp.classList.add('hidden');
+                    mNavWd.classList.remove('hidden');
+                } else if (state.user.role) {
+                    navTopup.classList.remove('hidden');
+                    navCamp.classList.remove('hidden');
+                    navWd.classList.add('hidden');
+                    mNavTopup.classList.remove('hidden');
+                    mNavCamp.classList.remove('hidden');
+                    mNavWd.classList.add('hidden');
+                }
+            } else {
+                btnAuth.classList.remove('hidden');
+                userMenu.classList.add('hidden');
+                userMenu.classList.remove('flex');
+                balWrap.classList.add('hidden');
+                balWrap.classList.remove('flex');
+                [navTopup, navCamp, navWd, mNavTopup, mNavCamp, mNavWd].forEach(el => el.classList.add('hidden'));
+            }
+        }
+
+        // Auth Modal
+        function openAuthModal() {
+            const modal = document.getElementById('auth-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        function closeAuthModal() {
+            const modal = document.getElementById('auth-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function simulateLogin(provider) {
+            closeAuthModal();
+            state.user = {
+                provider,
+                role: null,
+                name: 'Pengguna ' + provider,
+                balance: 0,
+                profile: {},
+                takenClips: []
+            };
+            saveState();
+            showToast(`Berhasil masuk via ${provider}! Silakan pilih peran Anda.`);
+            navigate('role-select');
+        }
+
+        function logout() {
+            state.user = null;
+            saveState();
+            showToast('Anda telah keluar dari akun.', 'info');
+            navigate('home');
+        }
+
+        // Role Selection
+        function selectRole(role) {
+            state.user.role = role;
+            if (role === 'CLIPER') {
+                // Beri saldo simulasi awal agar cliper bisa langsung menguji fitur penarikan
+                state.user.balance = 50000;
+                saveState();
+                navigate('onboarding-cliper');
+            } else if (role === 'CREATOR') {
+                state.user.balance = 0;
+                saveState();
+                obCrCurrentStep = 1;
+                updateObCrUI();
+                navigate('onboarding-creator');
+            } else {
+                state.user.balance = 0;
+                saveState();
+                document.getElementById('ob-biz-role-label').textContent = role;
+                obBizCurrentStep = 1;
+                updateObBizUI();
+                navigate('onboarding-business');
+            }
+        }
+
+        // Onboarding Perusahaan / Individual
+        function updateObBizUI() {
+            for (let i = 1; i <= 4; i++) {
+                document.getElementById(`ob-biz-step-${i}`).classList.toggle('hidden', i !== obBizCurrentStep);
+            }
+            document.getElementById('ob-biz-step-indicator').textContent = `Langkah ${obBizCurrentStep} / 4`;
+            document.getElementById('ob-biz-progress').style.width = `${obBizCurrentStep * 25}%`;
+            document.getElementById('ob-biz-prev').classList.toggle('invisible', obBizCurrentStep === 1);
+            document.getElementById('ob-biz-next').textContent = obBizCurrentStep === 4 ? 'Selesai & Masuk' : 'Lanjut';
+        }
+        function obBizStep(dir) {
+            if (dir === 1 && obBizCurrentStep === 1 && !document.getElementById('ob-biz-name').value.trim()) {
+                showToast('Masukkan nama bisnis Anda terlebih dahulu.', 'error');
+                return;
+            }
+            if (dir === 1 && obBizCurrentStep === 4) {
+                const name = document.getElementById('ob-biz-name').value.trim();
+                const website = document.getElementById('ob-biz-website').value.trim();
+                const category = document.getElementById('ob-biz-category').value;
+                const goal = document.querySelector('input[name="ob-biz-goal"]:checked').value;
+                state.user.name = name;
+                state.user.profile = { website, category, goal };
+                saveState();
+                showToast('Profil bisnis berhasil disimpan!');
+                navigate('dashboard');
+                return;
+            }
+            obBizCurrentStep = Math.max(1, Math.min(4, obBizCurrentStep + dir));
+            updateObBizUI();
+        }
+
+        // Onboarding Creator / YouTuber
+        function updateObCrUI() {
+            for (let i = 1; i <= 3; i++) {
+                document.getElementById(`ob-cr-step-${i}`).classList.toggle('hidden', i !== obCrCurrentStep);
+            }
+            document.getElementById('ob-cr-step-indicator').textContent = `Langkah ${obCrCurrentStep} / 3`;
+            document.getElementById('ob-cr-progress').style.width = `${obCrCurrentStep * 33.33}%`;
+            document.getElementById('ob-cr-prev').classList.toggle('invisible', obCrCurrentStep === 1);
+            document.getElementById('ob-cr-next').textContent = obCrCurrentStep === 3 ? 'Selesai & Masuk' : 'Lanjut';
+        }
+        function obCrStep(dir) {
+            if (dir === 1 && obCrCurrentStep === 1 && !document.getElementById('ob-cr-website').value.trim()) {
+                showToast('Masukkan situs web / link channel Anda.', 'error');
+                return;
+            }
+            if (dir === 1 && obCrCurrentStep === 3) {
+                const website = document.getElementById('ob-cr-website').value.trim();
+                const category = document.getElementById('ob-cr-category').value;
+                const goal = document.querySelector('input[name="ob-cr-goal"]:checked').value;
+                state.user.name = 'Creator ' + category;
+                state.user.profile = { website, category, goal };
+                saveState();
+                showToast('Profil Creator/YouTuber berhasil disimpan!');
+                navigate('dashboard');
+                return;
+            }
+            obCrCurrentStep = Math.max(1, Math.min(3, obCrCurrentStep + dir));
+            updateObCrUI();
+        }
+
+        // Onboarding Cliper
+        function completeCliperOnboarding() {
+            const name = document.getElementById('ob-cl-name').value.trim();
+            if (!name) {
+                showToast('Masukkan nama clip Anda terlebih dahulu.', 'error');
+                return;
+            }
+            state.user.name = name;
+            state.user.profile = {
+                yt: document.getElementById('ob-cl-yt').value.trim(),
+                tt: document.getElementById('ob-cl-tt').value.trim(),
+                ig: document.getElementById('ob-cl-ig').value.trim(),
+            };
+            saveState();
+            showToast('Selamat datang! Saldo simulasi awal Rp 50.000 telah ditambahkan untuk uji coba penarikan.');
+            navigate('dashboard');
+        }
+
+        // Render Grid Video di Beranda
+        function renderVideoGrid() {
+            const grid = document.getElementById('video-grid');
+            const filterRole = document.getElementById('filter-role-type').value;
+            const search = document.getElementById('filter-search').value.toLowerCase();
+
+            document.getElementById('stat-total-campaigns').textContent = state.campaigns.length;
+
+            const filtered = state.campaigns.filter(c => {
+                const matchRole = filterRole === 'ALL' || c.roleType === filterRole;
+                const matchText = c.title.toLowerCase().includes(search) || c.category.toLowerCase().includes(search) || c.ownerName.toLowerCase().includes(search);
+                return matchRole && matchText;
+            });
+
+            if (!filtered.length) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 text-zinc-500 text-sm">Tidak ada video kampanye yang cocok dengan pencarian Anda.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(c => {
+                const badgeColor = c.roleType === 'PERUSAHAAN' ? 'bg-cyan-500/20 text-cyan-300 border-cyan-500/30'
+                    : c.roleType === 'CREATOR' ? 'bg-red-500/20 text-red-300 border-red-500/30'
+                    : 'bg-violet-500/20 text-violet-300 border-violet-500/30';
+                const pct = Math.max(0, Math.min(100, Math.round((c.budgetRemaining / c.budgetTotal) * 100)));
+                return `
+                    <div class="rounded-2xl bg-surface border border-zinc-800 gold-border-hover overflow-hidden flex flex-col transition">
+                        <div class="relative h-40 bg-gradient-to-br ${c.gradient} flex items-center justify-center p-4">
+                            <i class="fa-solid ${c.icon} text-5xl text-white/30"></i>
+                            <div class="absolute top-3 left-3 flex items-center gap-1.5">
+                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${badgeColor} backdrop-blur-md">${c.roleType}</span>
+                            </div>
+                            <div class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-black/70 backdrop-blur-md text-xs font-extrabold text-amber-400">
+                                ${formatRp(c.rate)} / clip
+                            </div>
+                        </div>
+                        <div class="p-4 flex-1 flex flex-col justify-between gap-4">
+                            <div class="space-y-1.5">
+                                <div class="text-[11px] font-semibold text-zinc-400">${c.category} • ${c.ownerName}</div>
+                                <h3 class="text-sm sm:text-base font-extrabold text-white line-clamp-2 leading-snug">${c.title}</h3>
+                            </div>
+                            <div class="space-y-3">
+                                <div>
+                                    <div class="flex justify-between text-[11px] mb-1">
+                                        <span class="text-zinc-400">Sisa Budget</span>
+                                        <span class="font-bold text-emerald-400">${formatRp(c.budgetRemaining)}</span>
+                                    </div>
+                                    <div class="w-full h-1.5 bg-zinc-800 rounded-full overflow-hidden">
+                                        <div class="h-full bg-emerald-400" style="width:${pct}%"></div>
+                                    </div>
+                                </div>
+                                <div class="flex gap-2">
+                                    <button onclick="openVideoDetail('${c.id}')" class="flex-1 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-bold text-white transition">Lihat Detail</button>
+                                    <button onclick="takeClip('${c.id}')" class="flex-1 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-obsidian text-xs font-extrabold transition">Ambil Clip</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openVideoDetail(id) {
+            const c = state.campaigns.find(x => x.id === id);
+            if (!c) return;
+            const modal = document.getElementById('video-detail-modal');
+            document.getElementById('video-detail-content').innerHTML = `
+                <div class="h-36 bg-gradient-to-br ${c.gradient} flex items-center justify-center">
+                    <i class="fa-solid ${c.icon} text-6xl text-white/30"></i>
+                </div>
+                <div class="p-6 space-y-4">
+                    <div>
+                        <span class="text-xs font-bold text-amber-400">${c.roleType} • ${c.category}</span>
+                        <h3 class="text-lg font-black text-white mt-0.5">${c.title}</h3>
+                        <p class="text-xs text-zinc-400">Pengiklan: <strong class="text-zinc-200">${c.ownerName}</strong></p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3 text-xs">
+                        <div class="p-3 rounded-xl bg-zinc-950 border border-zinc-800">
+                            <div class="text-zinc-400">Tarif per Clip</div>
+                            <div class="text-base font-black text-amber-400">${formatRp(c.rate)}</div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-zinc-950 border border-zinc-800">
+                            <div class="text-zinc-400">Sisa Kuota/Budget</div>
+                            <div class="text-base font-black text-emerald-400">${formatRp(c.budgetRemaining)}</div>
+                        </div>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-zinc-950 border border-zinc-800 space-y-1">
+                        <div class="text-xs font-bold text-white">Aturan Wajib untuk Cliper:</div>
+                        <p class="text-xs text-zinc-400 leading-relaxed">${c.rules}</p>
+                    </div>
+                    <button onclick="takeClip('${c.id}'); closeVideoDetail();" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 text-obsidian font-extrabold text-sm">
+                        Ambil Clip Sekarang
+                    </button>
+                </div>
+            `;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        function closeVideoDetail() {
+            const modal = document.getElementById('video-detail-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function takeClip(id) {
+            if (!state.user) {
+                openAuthModal();
+                showToast('Masuk sebagai Cliper untuk mengambil video ini.', 'info');
+                return;
+            }
+            const c = state.campaigns.find(x => x.id === id);
+            if (!c) return;
+            if (state.user.role === 'CLIPER') {
+                if (!state.user.takenClips) state.user.takenClips = [];
+                if (!state.user.takenClips.includes(id)) {
+                    state.user.takenClips.push(id);
+                    // Simulasi komisi langsung masuk saat ambil/kirim clip
+                    state.user.balance += c.rate;
+                    c.budgetRemaining = Math.max(0, c.budgetRemaining - c.rate);
+                    saveState();
+                    showToast(`Clip "${c.title}" berhasil diambil! Simulasi komisi ${formatRp(c.rate)} masuk ke saldo.`);
+                } else {
+                    showToast('Anda sudah mengambil kampanye clip ini.', 'info');
+                }
+            } else {
+                showToast('Fitur "Ambil Clip" digunakan oleh akun CLIPER. Anda dapat melihat detail kampanye.', 'info');
+            }
+        }
+
+        // Dashboard Renderer
+        function renderDashboard() {
+            const wrap = document.getElementById('dashboard-content');
+            const u = state.user;
+            if (!u) return;
+
+            if (u.role === 'CLIPER') {
+                wrap.innerHTML = `
+                    <div class="rounded-3xl bg-surface border border-zinc-800 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 text-[11px] font-bold">DASHBOARD CLIPER</span>
+                            <h2 class="text-2xl font-black text-white mt-2">Halo, ${u.name}!</h2>
+                            <p class="text-xs text-zinc-400 mt-1">Pilih video di Beranda untuk di-clip dan tarik penghasilan Anda.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-zinc-950 border border-zinc-800 min-w-[210px]">
+                            <div class="text-xs text-zinc-400">Saldo Penghasilan</div>
+                            <div class="text-2xl font-black text-emerald-400 mt-0.5">${formatRp(u.balance)}</div>
+                            <button onclick="navigate('withdraw')" class="w-full mt-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian text-xs font-extrabold transition">Tarik Saldo</button>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="p-5 rounded-2xl bg-surface border border-zinc-800 space-y-2 text-xs">
+                            <h3 class="font-extrabold text-white text-sm">Media Sosial Terhubung</h3>
+                            <div class="text-zinc-400"><i class="fa-brands fa-youtube text-red-400 mr-2"></i>${u.profile.yt || '-'}</div>
+                            <div class="text-zinc-400"><i class="fa-brands fa-tiktok text-cyan-400 mr-2"></i>${u.profile.tt || '-'}</div>
+                            <div class="text-zinc-400"><i class="fa-brands fa-instagram text-pink-400 mr-2"></i>${u.profile.ig || '-'}</div>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-surface border border-zinc-800 flex flex-col justify-between gap-3">
+                            <div>
+                                <h3 class="font-extrabold text-white text-sm">Siap Cari Komisi?</h3>
+                                <p class="text-xs text-zinc-400 mt-1">Total <strong>${(u.takenClips || []).length}</strong> kampanye clip telah Anda ambil.</p>
+                            </div>
+                            <button onclick="navigate('home')" class="py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-bold text-white transition">Lihat Video Siap Clip</button>
+                        </div>
+                    </div>
+                `;
+            } else {
+                const myCamps = state.campaigns.filter(c => c.ownerName === u.name);
+                wrap.innerHTML = `
+                    <div class="rounded-3xl bg-surface border border-zinc-800 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-400 text-[11px] font-bold">DASHBOARD ${u.role}</span>
+                            <h2 class="text-2xl font-black text-white mt-2">${u.name}</h2>
+                            <p class="text-xs text-zinc-400 mt-1">Kategori: <strong>${u.profile.category || '-'}</strong> • Sasaran: <strong>${u.profile.goal || '-'}</strong></p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-zinc-950 border border-zinc-800 min-w-[220px]">
+                            <div class="text-xs text-zinc-400">Saldo Kampanye Anda</div>
+                            <div class="text-2xl font-black text-amber-400 mt-0.5">${formatRp(u.balance)}</div>
+                            <div class="flex gap-2 mt-3">
+                                <button onclick="navigate('topup')" class="flex-1 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-obsidian text-xs font-extrabold transition">Isi Saldo</button>
+                                <button onclick="navigate('campaign')" class="flex-1 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-bold transition">+ Kampanye</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-surface border border-zinc-800 space-y-3">
+                        <h3 class="text-sm font-extrabold text-white">Kampanye Anda yang Aktif (${myCamps.length})</h3>
+                        ${myCamps.length ? myCamps.map(c => `
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 rounded-xl bg-zinc-950 border border-zinc-800">
+                                <div>
+                                    <div class="text-sm font-bold text-white">${c.title}</div>
+                                    <div class="text-xs text-zinc-400">${formatRp(c.rate)} / clip • Sisa Budget: <span class="text-emerald-400 font-bold">${formatRp(c.budgetRemaining)}</span></div>
+                                </div>
+                                <button onclick="navigate('home')" class="text-xs font-bold text-amber-400 hover:underline">Lihat di Beranda →</button>
+                            </div>
+                        `).join('') : `<p class="text-xs text-zinc-500">Anda belum membuat kampanye. Isi saldo minimal Rp 100.000 lalu klik "Buat Kampanye".</p>`}
+                    </div>
+                `;
+            }
+        }
+
+        // Top-Up Logic (3%, 4%, 11%)
+        function setTopupAmount(val) {
+            document.getElementById('topup-amount').value = val;
+            calcTopupFee();
+        }
+        function calcTopupFee() {
+            const amount = parseInt(document.getElementById('topup-amount').value, 10) || 0;
+            let pct = 0.03;
+            if (amount > 500000 && amount < 5000000) pct = 0.04;
+            else if (amount >= 5000000) pct = 0.11;
+
+            const fee = Math.round(amount * pct);
+            const net = Math.max(0, amount - fee);
+            document.getElementById('topup-gross').textContent = formatRp(amount);
+            document.getElementById('topup-fee-pct').textContent = (pct * 100) + '%';
+            document.getElementById('topup-fee').textContent = '- ' + formatRp(fee);
+            document.getElementById('topup-net').textContent = formatRp(net);
+            return { amount, fee, net };
+        }
+        function copyText(txt) {
+            navigator.clipboard.writeText(txt).catch(() => {});
+            showToast(`Nomor rekening ${txt} disalin ke clipboard!`);
+        }
+        function confirmTopup() {
+            const { amount, net } = calcTopupFee();
+            if (amount < 100000) {
+                showToast('Minimal isi saldo adalah Rp 100.000.', 'error');
+                return;
+            }
+            state.user.balance = (state.user.balance || 0) + net;
+            saveState();
+            showToast(`Pembayaran terkonfirmasi! Saldo bersih ${formatRp(net)} otomatis masuk ke akun Anda.`);
+            navigate('dashboard');
+        }
+
+        // Campaign Form Logic
+        function prepareCampaignForm() {
+            const minRate = state.user.role === 'PERUSAHAAN' ? 5000 : 2500;
+            document.getElementById('campaign-current-balance').textContent = formatRp(state.user.balance || 0);
+            document.getElementById('camp-min-rate-hint').textContent = `(Min ${formatRp(minRate)})`;
+            const rateInput = document.getElementById('camp-rate');
+            rateInput.min = minRate;
+            if (!rateInput.value || parseInt(rateInput.value, 10) < minRate) rateInput.value = minRate;
+            document.getElementById('camp-category').value = state.user.profile.category || '';
+        }
+        function publishCampaign() {
+            const minRate = state.user.role === 'PERUSAHAAN' ? 5000 : 2500;
+            const title = document.getElementById('camp-title').value.trim();
+            const videoUrl = document.getElementById('camp-video-url').value.trim();
+            const category = document.getElementById('camp-category').value.trim() || 'Umum';
+            const rules = document.getElementById('camp-rules').value.trim();
+            const rate = parseInt(document.getElementById('camp-rate').value, 10) || 0;
+            const budget = parseInt(document.getElementById('camp-budget').value, 10) || 0;
+
+            if (!title || !videoUrl || !rules) {
+                showToast('Lengkapi judul, link video sumber, dan aturan wajib cliper.', 'error');
+                return;
+            }
+            if (rate < minRate) {
+                showToast(`Tarif per clip minimal untuk ${state.user.role} adalah ${formatRp(minRate)}.`, 'error');
+                return;
+            }
+            if (budget <= 0) {
+                showToast('Masukkan total budget kampanye yang valid.', 'error');
+                return;
+            }
+            if (budget > (state.user.balance || 0)) {
+                showToast('Saldo tidak mencukupi! Silakan isi saldo terlebih dahulu.', 'error');
+                return;
+            }
+
+            // Potong saldo otomatis sebesar budget kampanye
+            state.user.balance -= budget;
+            const newCamp = {
+                id: 'camp-' + Date.now(),
+                title,
+                ownerName: state.user.name,
+                roleType: state.user.role,
+                category,
+                rate,
+                budgetTotal: budget,
+                budgetRemaining: budget,
+                videoUrl,
+                rules,
+                gradient: 'from-amber-500 via-orange-500 to-cyan-600',
+                icon: 'fa-video'
+            };
+            state.campaigns.unshift(newCamp);
+            saveState();
+            showToast(`Kampanye dipublikasikan! Saldo terpotong ${formatRp(budget)} dan video tayang di Beranda.`);
+            navigate('home');
+        }
+
+        // Withdraw Cliper Logic (0,3% / 1,5%)
+        function prepareWithdrawForm() {
+            document.getElementById('wd-current-balance').textContent = formatRp(state.user.balance || 0);
+            calcWithdrawFee();
+        }
+        function calcWithdrawFee() {
+            const amount = parseInt(document.getElementById('wd-amount').value, 10) || 0;
+            // Minimal Rp 10.000 = 0,3% | Di bawah Rp 100.000 = 1,5%
+            let pct = 0.015;
+            if (amount === 10000) pct = 0.003;
+            else if (amount < 100000) pct = 0.015;
+            else pct = 0.015;
+
+            const fee = Math.round(amount * pct);
+            const net = Math.max(0, amount - fee);
+            document.getElementById('wd-gross').textContent = formatRp(amount);
+            document.getElementById('wd-fee-pct').textContent = (pct * 100).toString().replace('.', ',') + '%';
+            document.getElementById('wd-fee').textContent = '- ' + formatRp(fee);
+            document.getElementById('wd-net').textContent = formatRp(net);
+            return { amount, fee, net };
+        }
+        function submitWithdraw() {
+            const { amount, net } = calcWithdrawFee();
+            const idNum = document.getElementById('wd-id-number').value.trim();
+            const idFile = document.getElementById('wd-id-file').files.length;
+            const bankDest = document.getElementById('wd-bank-dest').value.trim();
+
+            if (amount < 10000) {
+                showToast('Minimal penarikan adalah Rp 10.000.', 'error');
+                return;
+            }
+            if (amount > (state.user.balance || 0)) {
+                showToast('Saldo penghasilan Anda tidak mencukupi.', 'error');
+                return;
+            }
+            if (!idNum || !idFile || !bankDest) {
+                showToast('Wajib isi nomor identitas, upload foto identitas, dan tujuan pencairan.', 'error');
+                return;
+            }
+            state.user.balance -= amount;
+            saveState();
+            showToast(`Penarikan ${formatRp(net)} (bersih) berhasil diajukan & sedang diproses!`);
+            navigate('dashboard');
+        }
+
+        // Init
+        loadState();
+        updateHeaderUI();
+        renderVideoGrid();
+    </script>
+</body>
+</html>
